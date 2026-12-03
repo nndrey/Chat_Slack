@@ -1,5 +1,5 @@
 import { AppShell, Anchor, Flex, Group, Text, Image, Center, Box, Divider } from "@mantine/core";
-import Form from "./Form";
+import Form from "./FormPage";
 
 const LoginPage = () => {
   return (

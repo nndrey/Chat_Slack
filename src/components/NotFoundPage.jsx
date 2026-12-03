@@ -26,7 +26,7 @@ const NotFoundPage = () => {
             miw="250px"
             fit="contain"
             src="/notFound.jpeg"
-            alt="not foun page"
+            alt="not found page"
           />
           <Text c="dimmed" size="lg" fw={700} ta="center">
             Страница не найдена
