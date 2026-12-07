@@ -10,6 +10,9 @@ import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 
 const theme = createTheme({
+  fontFamily: "Monaco, Courier, monospace",
+  typography: { fontFamily: "Cinzel" },
+  headings: { fontFamily: "Outfit, sans-serif" },
   components: {
     Anchor: {
       defaultProps: {

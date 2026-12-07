@@ -2,6 +2,7 @@ import { Button, Group, TextInput, Text, PasswordInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { queryClient } from "../queryClient";
 
 import { useChatStore } from "../store";
 import { useIsLogged } from "../hooks/useIsLogged";
@@ -24,6 +25,7 @@ const FormPage = () => {
   useEffect(() => {
     if (isLogged) {
       navigate("/", { replace: true });
+      queryClient.clear();
     }
   }, [isLogged, navigate]);
 
@@ -34,8 +36,8 @@ const FormPage = () => {
       password: "",
     },
     validate: {
-      name: (value) => (value.length > 4 ? null : "Имя должно быть более 4 символов"),
-      password: (value) => (value.length > 4 ? null : "Пароль должен быть более 4 символов"),
+      name: (value) => (value.trim().length > 4 ? null : "Имя должно быть более 4 символов"),
+      password: (value) => (value.trim().length > 4 ? null : "Пароль должен быть более 4 символов"),
     },
   });
 

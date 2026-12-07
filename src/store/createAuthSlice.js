@@ -1,4 +1,4 @@
-import { request } from "../api/auth";
+import { request } from "../api/request";
 
 export const createAuthSlice = (set) => ({
   token: null,
