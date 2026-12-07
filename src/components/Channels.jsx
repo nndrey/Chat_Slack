@@ -12,11 +12,11 @@ const Channels = () => {
   const { data, isPending, isError, error } = useQuery(channelsQuery);
 
   useEffect(() => {
-    if (currentChannelId) return
+    if (currentChannelId) return;
 
-    const general = data?.find((c) => c.name === 'general')
+    const general = data?.find((c) => c.name === "general");
     if (general) setCurrentChannelId(general.id);
-  }, [data, currentChannelId, setCurrentChannelId])
+  }, [data, currentChannelId, setCurrentChannelId]);
 
   if (isPending) return <Loader size={34} type="dots" />;
 
