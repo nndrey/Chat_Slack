@@ -1,5 +1,5 @@
-import { AppShell, Group, Button, Text, Box, ActionIcon, TextInput } from "@mantine/core";
-import { IconPlus, IconArrowRight } from "@tabler/icons-react";
+import { AppShell, Group, Button, Text, Box, ActionIcon } from "@mantine/core";
+import { IconPlus } from "@tabler/icons-react";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 
@@ -7,6 +7,7 @@ import { useChatStore } from "../store";
 import { useIsLogged } from "../hooks/useIsLogged";
 import Channels from "./Channels";
 import Messages from "./Messages";
+import NewMessageForm from "./NewMessageForm";
 
 const ChatPage = () => {
   const isLogged = useIsLogged();
@@ -73,14 +74,7 @@ const ChatPage = () => {
               <Messages />
               {/* Форма ввода */}
               <Box p="md" style={{ flexShrink: 0 }}>
-                <TextInput
-                  placeholder="Введите сообщение..."
-                  rightSection={
-                    <ActionIcon variant="light" color="blue">
-                      <IconArrowRight size={18} />
-                    </ActionIcon>
-                  }
-                />
+                <NewMessageForm />
               </Box>
             </Box>
           </Box>

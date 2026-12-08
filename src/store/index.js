@@ -7,7 +7,7 @@ import { createChatSlice } from "./createChatSlice";
 
 const persistOptions = {
   name: "chat-token",
-  partialize: (state) => ({ token: state.token }),
+  partialize: (state) => ({ token: state.token, username: state.username }),
 };
 
 export const useChatStore = create(

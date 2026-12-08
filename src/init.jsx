@@ -1,13 +1,23 @@
-import debug from "debug";
 import { QueryClientProvider } from "@tanstack/react-query";
+import { notifications } from "@mantine/notifications";
 
 import App from "./components/App";
 import { queryClient } from "./queryClient";
 
-const logSocket = debug("chat:socket");
-
 const init = async (socket) => {
-  socket.on("newMessage", logSocket);
+  socket.on("newMessage", (message) => {
+    queryClient.setQueryData(["messages"], (oldData) => [...(oldData ?? []), message]);
+  });
+
+  socket.on("connect", () => {
+    queryClient.invalidateQueries({ queryKey: ["messages"] });
+    queryClient.invalidateQueries({ queryKey: ["channels"] });
+    notifications.show({ message: "Соединение восстановлено", color: "green" });
+  });
+
+  socket.on("disconnect", () => {
+    notifications.show({ message: "Соединение потеряно", color: "orange" });
+  });
 
   return (
     <QueryClientProvider client={queryClient}>

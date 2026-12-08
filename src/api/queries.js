@@ -3,7 +3,7 @@ import { useChatStore } from "../store";
 
 export const channelsQuery = {
   queryKey: ["channels"],
-  queryFn: async () => {
+  queryFn: () => {
     const { token } = useChatStore.getState();
     if (!token) {
       const err = new Error("No token");
@@ -16,7 +16,7 @@ export const channelsQuery = {
 
 export const messagesQuery = {
   queryKey: ["messages"],
-  queryFn: async () => {
+  queryFn: () => {
     const { token } = useChatStore.getState();
     if (!token) {
       const err = new Error("No token");

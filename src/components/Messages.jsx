@@ -30,19 +30,22 @@ const Messages = () => {
   return (
     <>
       <Box p="md" style={{ flexShrink: 0, borderBottom: "1px solid #dee2e6" }}>
-        <Text fw={700}>{currentChannelId && `# ${currentChannel.name}`}</Text>
-        {currentChannelId && (
+        <Text fw={700}>{currentChannel && `# ${currentChannel.name}`}</Text>
+        {currentChannel && (
           <Text size="sm" c="dimmed">
-            {currentChannelId && `${messages.length} сообщений`}
+            {currentChannel && `${messages.length} сообщений`}
           </Text>
         )}
       </Box>
       <Box style={{ flex: 1, overflowY: "auto", padding: "16px 24px" }}>
-        {currentChannelId && (
-          <List style={{ listStyleType: "none" }}>
+        {currentChannel && (
+          <List icon>
             {messages.map((m) => (
               <List.Item key={m.id}>
-                {m.username}: {m.body}
+                <Text component="span" fw={700}>
+                  {m.username}
+                </Text>
+                : {m.body}
               </List.Item>
             ))}
           </List>

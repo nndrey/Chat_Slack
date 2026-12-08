@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import LoginPage from "./LoginPage";
 import NotFoundPage from "./NotFoundPage";
-import ChatPage from "./ ChatPage";
+import ChatPage from "./ChatPage";
 
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
